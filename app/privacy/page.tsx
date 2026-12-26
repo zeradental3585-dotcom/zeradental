@@ -12,7 +12,7 @@ export default function Privacy() {
     <article className="wrap py-14 sm:py-20">
       <div className="mx-auto max-w-3xl prose-z">
         <h1 className="font-display text-4xl tracking-[-.02em]">Privacy Policy</h1>
-        <p className="text-[14px] text-ink-300">Last updated: 1 August 2026</p>
+        <p className="text-[14px] text-ink-300">Last updated: 26 December 2026</p>
 
         <p>
           This website, {SITE.domain}, is owned and operated by {SITE.name}, a property of{' '}
@@ -25,7 +25,8 @@ export default function Privacy() {
         <p>We only collect information you actively give us, plus basic anonymous analytics.</p>
         <ul>
           <li><strong>Information you submit:</strong> your name, WhatsApp or phone number, clinic name, city, existing website URL, your answers to the free website audit, and any message you type into a form.</li>
-          <li><strong>Automatically collected:</strong> anonymised page views, approximate region, device type, and referring source, through privacy-respecting analytics. We do not use this to identify individuals.</li>
+          <li><strong>Automatically collected:</strong> anonymised page views, approximate region, device type, and referring source, through Google Analytics. We do not use this to identify individuals.</li>
+          <li><strong>Meta pixel:</strong> when you visit a page, tap a WhatsApp, call or email button, or submit a form, the Meta pixel tells Meta (Facebook and Instagram) that this happened, so we can measure our ads and show our ads to people who visited this site. We do not send Meta your name, number or anything you type into a form.</li>
           <li><strong>We do not collect:</strong> patient health information, clinical records, payment card details, or any special category personal data. Please never send us patient information.</li>
         </ul>
 
@@ -48,15 +49,16 @@ export default function Privacy() {
         <h2>Who we share it with</h2>
         <p>
           We do not sell, rent or trade your information. We share it only with service providers strictly necessary to
-          operate this site — hosting and analytics providers — and only to the extent required. We may disclose
+          operate this site — hosting, analytics and advertising providers (Google and Meta) — and only to the extent required. We may disclose
           information if compelled by valid legal process under Indian law.
         </p>
 
         <h2>Cookies</h2>
         <p>
-          This site uses minimal cookies, limited to what is required for the site to function and for anonymous
-          analytics. We do not use advertising or cross-site tracking cookies, and we do not run retargeting pixels. You
-          can block cookies in your browser settings without breaking the site.
+          This site uses cookies for the site to function, for analytics (Google Analytics) and for advertising
+          measurement (the Meta pixel, which lets us measure and retarget our Facebook and Instagram ads). You can block
+          these cookies in your browser settings, or manage Meta ad preferences in your Facebook or Instagram settings,
+          without breaking the site.
         </p>
 
         <h2>Your rights</h2>
