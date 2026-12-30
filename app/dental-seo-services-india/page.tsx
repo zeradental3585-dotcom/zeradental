@@ -39,6 +39,7 @@ export default function DentalSeoPage() {
             name: p.name,
             price: p.price.replace(/[^0-9]/g, ''),
             priceCurrency: 'INR',
+            priceSpecification: { '@type': 'PriceSpecification', price: p.price.replace(/[^0-9]/g, ''), priceCurrency: 'INR', valueAddedTaxIncluded: false },
             description: p.best,
             url: `${SITE.url}/${SEO_PAGE.slug}`,
           })),
@@ -60,7 +61,7 @@ export default function DentalSeoPage() {
               <p className="lede mt-5">
                 Search engine optimisation built for one industry only. Map Pack rankings, treatment-level content, a
                 review system that runs itself, and a monthly report you can actually read. From{' '}
-                <strong className="font-semibold text-ink">₹8,999/month</strong>, month to month, cancel any time.
+                <strong className="font-semibold text-ink">₹8,999/month + 18% GST</strong>, month to month, cancel any time.
               </p>
               <div className="mt-7">
                 <CheckList items={[
@@ -123,7 +124,7 @@ export default function DentalSeoPage() {
               <h3 className="text-[15px] font-bold uppercase tracking-wide text-ink-500">{p.name}</h3>
               <div className="mt-3 flex items-end gap-1.5">
                 <span className="font-display text-[38px] leading-none tracking-[-.02em]">{p.price}</span>
-                <span className="pb-1.5 text-[14px] text-ink-300">/month</span>
+                <span className="pb-1.5 text-[14px] text-ink-300">/month + 18% GST</span>
               </div>
               <p className="mt-4 text-[14.5px] leading-relaxed text-ink-500">
                 <span className="font-semibold text-ink">Best for: </span>{p.best}
@@ -142,7 +143,7 @@ export default function DentalSeoPage() {
           ))}
         </div>
         <p className="mt-6 text-center text-[13.5px] text-ink-300">
-          Need a website before SEO makes sense? <Link href="/pricing" className="underline underline-offset-2 hover:text-mint-600">Builds start at ₹14,999</Link>.
+          Need a website before SEO makes sense? <Link href="/pricing" className="underline underline-offset-2 hover:text-mint-600">Builds start at ₹14,999 + 18% GST</Link>.
         </p>
       </section>
 
