@@ -176,7 +176,7 @@ export default function PreviewBuilder({ source = 'Website preview builder' }: {
           <a href={change} target="_blank" rel="noopener noreferrer" className="btn-ghost">Ask for changes</a>
         </div>
         <p className="mt-5 text-[13px] text-ink-300">
-          Live on your own domain from ₹14,999, one time. Domain and first-year hosting included. Pay only when you are happy with it.
+          Live on your own domain from ₹14,999 + 18% GST, one time. Domain and first-year hosting included. Pay only when you are happy with it.
         </p>
       </div>
     );
