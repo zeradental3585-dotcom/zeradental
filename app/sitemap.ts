@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/business-information`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${SITE.url}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE.url}/refund-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const services: MetadataRoute.Sitemap = SERVICES.map((s) => ({

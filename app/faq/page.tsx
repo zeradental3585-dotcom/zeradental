@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { FAQ, CTABand } from '@/components/Sections';
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/JsonLd';
+import { GST_FAQ, REFUND_FAQ } from '@/lib/payments';
 
 export const metadata: Metadata = {
   title: { absolute: 'Dental Website FAQ India — Cost, Timelines, SEO | Zera Dental' },
@@ -13,16 +14,17 @@ const GROUPS = [
   {
     title: 'Cost and payment',
     items: [
-      { q: 'How much does a dental website cost in India?', a: 'Market rates run from about ₹15,000 to ₹1,50,000 depending on scope. Zera Dental charges ₹14,999 for a 5-page Starter Clinic site, ₹29,999 for a 12-page Growth Practice site with local SEO, and ₹49,999 for an Authority Clinic build with online booking and multi-location support. Domain and first-year hosting are included in all three.' },
-      { q: 'Are there hidden or recurring costs?', a: 'No hidden costs. From year two you pay domain renewal and hosting, roughly ₹3,000-₹4,000 a year if you manage it yourself. The optional Zera Care plan at ₹1,999 a month bundles that with unlimited edits, a monthly article and reporting. Nothing is compulsory.' },
-      { q: 'Can I pay in instalments?', a: 'Yes. Standard terms are 50% to start and 50% on handover of the live site. Larger Authority builds can be split three ways. GST invoicing where applicable.' },
-      { q: 'Do you offer refunds?', a: 'If you are unhappy with the initial design direction before development begins, your advance is refunded in full. After development starts, the advance covers work already delivered, but design revisions continue until you approve.' },
+      { q: 'How much does a dental website cost in India?', a: 'Market rates run from about ₹15,000 to ₹1,50,000 depending on scope. Zera Dental charges ₹14,999 + 18% GST for a 5-page Starter Clinic site, ₹29,999 + 18% GST for a 12-page Growth Practice site with local SEO, and ₹49,999 + 18% GST for an Authority Clinic build with online booking and multi-location support. Domain and first-year hosting are included in all three.' },
+      GST_FAQ,
+      { q: 'Are there hidden or recurring costs?', a: 'No hidden costs. 18% GST is added to our prices, and from year two you pay domain renewal and hosting, roughly ₹3,000-₹4,000 a year if you manage it yourself. The optional Zera Care plan at ₹1,999 + 18% GST a month bundles that with unlimited edits, a monthly article and reporting. Nothing is compulsory.' },
+      { q: 'Can I pay in instalments?', a: 'Yes. Standard terms are 50% to start and 50% on handover of the live site. Larger Authority builds can be split three ways. You get a GST invoice.' },
+      REFUND_FAQ,
     ],
   },
   {
     title: 'Timeline and process',
     items: [
-      { q: 'How fast can my site go live?', a: 'Starter in 7 days, Growth in about 12, Authority in about 21 — counted from when you send content and photos. Rush delivery in 72 hours is a ₹6,999 add-on.' },
+      { q: 'How fast can my site go live?', a: 'Starter in 7 days, Growth in about 12, Authority in about 21 — counted from when you send content and photos. Rush delivery in 72 hours is a ₹6,999 + 18% GST add-on.' },
       { q: 'How much of my time will this take?', a: 'Usually under two hours in total: a 30-minute interview so we can write your copy, one round of feedback on the live preview link, and final approval.' },
       { q: 'Do I need to write the content?', a: 'No. Copywriting for every page is included. You review and mark changes rather than writing from scratch.' },
       { q: 'What about photos?', a: 'Real photos of your clinic and team help significantly. We send a simple shot list you can follow with a phone camera, and we handle the editing. If you have nothing ready, we launch with clean illustration-led design and swap photos in later at no charge.' },

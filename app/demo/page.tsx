@@ -114,7 +114,7 @@ export default function DemoHome() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-white/70">
             Sunrise Dental Studio is invented — but the build is real. Treatment pages, WhatsApp booking, sub-2-second
-            load, schema markup. From ₹14,999, live in 7 days.
+            load, schema markup. From ₹14,999 + 18% GST, live in 7 days.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/free-website-audit" className="btn-primary">Get my free clinic audit <Arrow className="h-4 w-4" /></Link>

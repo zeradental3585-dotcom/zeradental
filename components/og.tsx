@@ -120,7 +120,7 @@ export function OgCard({ eyebrow, title, footnote }: { eyebrow: string; title: s
             borderRadius: 999,
           }}
         >
-          {footnote || 'From ₹14,999 · live in 7 days'}
+          {footnote || 'From ₹14,999 + 18% GST · live in 7 days'}
         </div>
         <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: 'rgba(255,255,255,0.5)' }}>
           {SITE.domain}

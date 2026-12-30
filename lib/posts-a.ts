@@ -52,9 +52,9 @@ export const POSTS_A: Post[] = [
         '**What does an edit cost after launch?** Get the number in writing.',
       ]},
       { h: 'What we charge, and why', p: [
-        'We publish our prices because refusing to is a negotiating tactic, not a business necessity. Starter Clinic is ₹14,999 for a 5-page site with Business Profile setup and 30 days of free edits. Growth Practice is ₹29,999 for twelve pages including treatment-level pages, full local SEO and a review system. Authority Clinic is ₹49,999 with real online booking and multi-location support.',
+        'We publish our prices because refusing to is a negotiating tactic, not a business necessity. Starter Clinic is ₹14,999 + 18% GST for a 5-page site with Business Profile setup and 30 days of free edits. Growth Practice is ₹29,999 + 18% GST for twelve pages including treatment-level pages, full local SEO and a review system. Authority Clinic is ₹49,999 + 18% GST with real online booking and multi-location support.',
         'Domain and first-year hosting are inside those numbers. You own everything. There is no compulsory retainer.',
-        'The honest framing is this: a single dental implant case in most Indian cities is worth ₹25,000 to ₹60,000. If a website brings one additional implant patient in its first year, the ₹29,999 package has paid for itself with room to spare. That is the calculation worth making — not which quote has the smallest number on it.',
+        'The honest framing is this: a single dental implant case in most Indian cities is worth ₹25,000 to ₹60,000. If a website brings one additional implant patient in its first year, the ₹29,999 + 18% GST package has paid for most or all of itself. That is the calculation worth making — not which quote has the smallest number on it.',
       ]},
     ],
     faqs: [

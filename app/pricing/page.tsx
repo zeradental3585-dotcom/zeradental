@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PLANS, CARE_PLAN, ADDONS } from '@/lib/pricing';
 import { WA } from '@/lib/site';
+import { CARE_PAY_LINK, GST_FAQ, GST_LABEL, REFUND_FAQ, planPayLink } from '@/lib/payments';
+import { PayButton, PayNote } from '@/components/PayButton';
 import { CheckList, CTABand, FAQ } from '@/components/Sections';
 import { WhatsAppIcon, Arrow } from '@/components/Icons';
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/JsonLd';
@@ -14,19 +16,20 @@ const PRICING_CITIES = CITY_ORDER
 .filter((c): c is (typeof CITIES)[number] => Boolean(c));
 
 export const metadata: Metadata = {
-title: { absolute: 'Dental Website Cost in India 2026 — ₹14,999 to ₹49,999' },
+title: { absolute: 'Dental Website Cost in India 2026 — ₹14,999 to ₹49,999 + 18% GST' },
 description:
-'Transparent dental website pricing for Indian clinics. Starter ₹14,999, Growth ₹29,999, Authority ₹49,999 — one time, domain and hosting included. Compare packages, add-ons and the ₹1,999/month care plan.',
+'Transparent dental website pricing for Indian clinics. Starter ₹14,999 + 18% GST, Growth ₹29,999 + 18% GST, Authority ₹49,999 + 18% GST — one time, domain and hosting included. Compare packages, add-ons and the ₹1,999/month + 18% GST care plan.',
 alternates: { canonical: '/pricing' },
 };
 
 const FAQS = [
-{ q: 'Is ₹14,999 the real total, or are there hidden costs?', a: 'It is the real total for the Starter Clinic package. Domain registration for year one, hosting for year one, SSL, design, copywriting, Google Business Profile setup and 30 days of edits are all inside that number. From year two, domain and hosting cost roughly ₹3,000-₹4,000 per year if you manage them yourself, or they are bundled into Zera Care at ₹1,999 per month.' },
-{ q: 'Can I pay in instalments?', a: 'Yes. The standard split is 50% to start and 50% on the day we hand over the live site. For Authority Clinic builds we can split it three ways across the project. We invoice properly with GST where applicable.' },
-{ q: 'Which package do most clinics choose?', a: 'Growth Practice at ₹29,999 is the most common choice, because treatment-level pages and local SEO are what actually move enquiry volume. Starter makes sense if you have no site at all and want to get online quickly. Authority is for multi-location practices or specialists who need real appointment booking.' },
+GST_FAQ,
+{ q: 'Is ₹14,999 + 18% GST the real price, or are there hidden costs?', a: 'The only thing added is 18% GST, which makes Starter Clinic ₹17,698.82 in total. Domain registration for year one, hosting for year one, SSL, design, copywriting, Google Business Profile setup and 30 days of edits are all inside that number. From year two, domain and hosting cost roughly ₹3,000-₹4,000 per year if you manage them yourself, or they are bundled into Zera Care at ₹1,999 + 18% GST per month.' },
+{ q: 'Can I pay in instalments?', a: 'Yes. The standard split is 50% to start and 50% on the day we hand over the live site. For Authority Clinic builds we can split it three ways across the project. You get a GST invoice.' },
+{ q: 'Which package do most clinics choose?', a: 'Growth Practice at ₹29,999 + 18% GST is the most common choice, because treatment-level pages and local SEO are what actually move enquiry volume. Starter makes sense if you have no site at all and want to get online quickly. Authority is for multi-location practices or specialists who need real appointment booking.' },
 { q: 'What if I already have a website?', a: 'We will audit it first, free. Sometimes the honest answer is that your existing site only needs speed fixes, treatment pages and a Business Profile clean-up — which costs far less than a rebuild. We will tell you that instead of selling you a new site you do not need.' },
 { q: 'Is Zera Care compulsory?', a: 'No. It is month to month with no contract and you can cancel any time. Your website works fine without it — you just handle hosting renewal and edits yourself.' },
-{ q: 'Do you offer refunds?', a: 'If you are unhappy with the initial design direction before development begins, we refund your advance in full, no questions. Once development has started the advance covers work already delivered, but we keep revising the design until you approve it.' },
+REFUND_FAQ,
 ];
 
 export default function Pricing() {
@@ -45,6 +48,7 @@ position: i + 1,
 name: p.name,
 price: String(p.price),
 priceCurrency: 'INR',
+priceSpecification: { '@type': 'PriceSpecification', price: String(p.price), priceCurrency: 'INR', valueAddedTaxIncluded: false },
 description: p.best,
 url: 'https://zeradental.in/pricing',
 })),
@@ -56,7 +60,7 @@ url: 'https://zeradental.in/pricing',
 <h1 className="h1 mt-3">What a dental website costs in India</h1>
 <p className="lede mx-auto mt-5 max-w-2xl">
 Most Indian agencies quote between ₹15,000 and ₹1,50,000 and refuse to publish a number. We publish ours.
-One-time build fee, domain and first-year hosting included, no hourly billing.
+One-time build fee plus 18% GST, domain and first-year hosting included, no hourly billing.
 </p>
 </section>
 
@@ -72,6 +76,7 @@ One-time build fee, domain and first-year hosting included, no hourly billing.
 <span className="font-display text-[42px] leading-none tracking-[-.02em]">{p.priceLabel}</span>
 {p.strike && <span className="pb-1.5 text-[15px] text-ink-300 line-through">{p.strike}</span>}
 </div>
+<p className="mt-1.5 text-[14px] font-semibold text-ink-500">{GST_LABEL}</p>
 <p className="mt-1.5 text-[13px] font-semibold text-mint-700">{p.timeline} · one-time payment</p>
 <p className="mt-4 text-[14.5px] leading-relaxed text-ink-500">
 <span className="font-semibold text-ink">Best for: </span>{p.best}
@@ -92,10 +97,12 @@ One-time build fee, domain and first-year hosting included, no hourly billing.
 <a href={WA.plan(p.name)} target="_blank" rel="noopener noreferrer" className={`mt-7 w-full ${p.popular ? 'btn-primary' : 'btn-dark'}`}>
 <WhatsAppIcon className="h-4 w-4" /> Get {p.name}
 </a>
+<PayButton link={planPayLink(p.slug, 'advance')} className="mt-3 w-full" />
 <p className="mt-3 text-center text-[12.5px] text-ink-300">50% to start · 50% on handover</p>
 </div>
 ))}
 </div>
+<PayNote className="mt-7" />
 </section>
 
 {/* CARE PLAN */}
@@ -106,15 +113,18 @@ One-time build fee, domain and first-year hosting included, no hourly billing.
 <h2 className="h2 mt-2">{CARE_PLAN.name}</h2>
 <div className="mt-4 flex items-end gap-1.5">
 <span className="font-display text-[40px] leading-none tracking-[-.02em]">{CARE_PLAN.priceLabel}</span>
-<span className="pb-1.5 text-[15px] text-ink-300">{CARE_PLAN.period}</span>
+<span className="pb-1.5 text-[15px] text-ink-300">{CARE_PLAN.period} {GST_LABEL}</span>
 </div>
 <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-ink-500">
 A website that nobody touches slowly stops working. Zera Care keeps yours fast, current and climbing — for
 less than the cost of two consultations a month. Cancel any time.
 </p>
-<a href={WA.plan('Zera Care')} target="_blank" rel="noopener noreferrer" className="btn-dark mt-6">
+<div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+<a href={WA.plan('Zera Care')} target="_blank" rel="noopener noreferrer" className="btn-dark">
 <WhatsAppIcon className="h-4 w-4" /> Ask about Zera Care
 </a>
+<PayButton link={CARE_PAY_LINK} />
+</div>
 </div>
 <div className="rounded-2xl bg-white p-7 shadow-soft">
 <CheckList items={CARE_PLAN.features} />
@@ -132,7 +142,7 @@ less than the cost of two consultations a month. Cancel any time.
 {ADDONS.map((a) => (
 <div key={a.name} className="flex items-center justify-between gap-6 py-4">
 <span className="text-[15px] text-ink-700/90">{a.name}</span>
-<span className="shrink-0 text-[15px] font-bold text-ink">{a.price}</span>
+<span className="shrink-0 text-[15px] font-bold text-ink">{a.price} <span className="block text-right text-[12.5px] font-medium text-ink-500 sm:inline">{GST_LABEL}</span></span>
 </div>
 ))}
 </div>
@@ -146,7 +156,7 @@ less than the cost of two consultations a month. Cancel any time.
 <h2 className="h2 mt-2">Run your clinic on Zera PMS</h2>
 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-500">
 Track every patient from enquiry to recall on one board, with WhatsApp follow-ups and review
-requests built in. ₹7,999/month per clinic, ₹9,999 one-time setup — no per-patient fees.
+requests built in. ₹7,999/month + 18% GST per clinic, ₹9,999 + 18% GST one-time setup — no per-patient fees.
 </p>
 </div>
 <a href="https://pms.zeradental.in" target="_blank" rel="noopener noreferrer" className="btn-dark shrink-0">
@@ -157,7 +167,7 @@ See Zera PMS <Arrow className="h-4 w-4" />
 
 {/* INTERNATIONAL SELF-SERVE — clinics outside India pay by PayPal in USD and order directly,
 no WhatsApp conversation needed first. Domestic clinics keep using the cards above. */}
-<section className="wrap my-20">
+<section id="outside-india" className="wrap my-20 scroll-mt-24">
 <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-3xl border border-ink/[.08] bg-sand-50 p-8 text-center lg:p-10">
 <div>
 <span className="eyebrow">Clinic outside India?</span>
@@ -227,7 +237,7 @@ Dental website design in {c.name}
 </thead>
 <tbody className="text-ink-500">
 {[
-['Typical cost', '₹14,999 – ₹49,999 one time', '₹500-₹1,500/mo forever', '₹8,000 – ₹20,000', '₹75,000 – ₹2,50,000'],
+['Typical cost', '₹14,999 – ₹49,999 + 18% GST one time', '₹500-₹1,500/mo forever', '₹8,000 – ₹20,000', '₹75,000 – ₹2,50,000'],
 ['Built for dental search', 'Yes, exclusively', 'No', 'Rarely', 'Sometimes'],
 ['Mobile speed', '90+ PageSpeed target', 'Usually 40-60', 'Varies wildly', 'Usually good'],
 ['Google Profile setup', 'Included', 'Not included', 'Extra', 'Included'],

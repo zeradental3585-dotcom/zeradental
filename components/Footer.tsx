@@ -115,6 +115,8 @@ export default function Footer() {
               <Link href="/business-information" className="hover:text-ink-500">Business information</Link>
               <Link href="/privacy" className="hover:text-ink-500">Privacy</Link>
               <Link href="/terms" className="hover:text-ink-500">Terms</Link>
+              <Link href="/refund-policy" className="hover:text-ink-500">Refund policy</Link>
+              <Link href="/pay" className="hover:text-ink-500">Pay online</Link>
               <Link href="/sitemap.xml" className="hover:text-ink-500">Sitemap</Link>
             </div>
           </div>

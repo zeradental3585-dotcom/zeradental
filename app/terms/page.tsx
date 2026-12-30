@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function Terms() {
     <article className="wrap py-14 sm:py-20">
       <div className="mx-auto max-w-3xl prose-z">
         <h1 className="font-display text-4xl tracking-[-.02em]">Terms of Use</h1>
-        <p className="text-[14px] text-ink-300">Last updated: 1 August 2026</p>
+        <p className="text-[14px] text-ink-300">Last updated: 30 December 2026</p>
 
         <p>
           This website, {SITE.domain}, is operated by {SITE.name}, a property of{' '}
@@ -23,9 +24,25 @@ export default function Terms() {
         <h2>Services and quotations</h2>
         <p>
           Prices shown on this website are indicative package prices for standard scopes and are valid for projects in
-          India unless we agree otherwise in writing. A binding agreement is formed only when we issue a written
+          India unless we agree otherwise in writing. Rupee prices exclude GST. A binding agreement is formed only when we issue a written
           quotation or invoice and you accept it. We reserve the right to revise published pricing at any time; changes
           do not affect projects already accepted.
+        </p>
+
+        <h2>Payments</h2>
+        <p>
+          18% GST is added to rupee prices and we issue a GST invoice. Website packages are normally paid 50% to start
+          and 50% on handover, unless your written quotation says otherwise. Please pay only after the written quotation
+          is agreed. Online payments in India are taken on a page hosted by Razorpay, which shows the name{' '}
+          {SITE.legalName}. Zera Care is paid one month at a time and does not renew automatically. We never ask for your
+          OTP, UPI PIN or password.
+        </p>
+
+        <h2>Refunds</h2>
+        <p>
+          Your advance is refunded in full if you cancel before work starts. After that, what is refunded depends on the
+          stage of the project. The full rules are in our <Link href="/refund-policy">refund and cancellation policy</Link>,
+          which forms part of these terms.
         </p>
 
         <h2>The free website audit</h2>

@@ -2,24 +2,26 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
 import { PLANS } from '@/lib/pricing';
+import { GST_LABEL, planPayLink } from '@/lib/payments';
+import { PayButton, PayNote } from '@/components/PayButton';
 import { WA, SITE } from '@/lib/site';
 import { CTABand, FAQ, Process, Stat, Proof, CheckList } from '@/components/Sections';
 import { Arrow, WhatsAppIcon, Check, Star } from '@/components/Icons';
 import { JsonLd, faqSchema, serviceSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-  title: 'Dental Website Design India — Clinic Websites From ₹14,999 | Zera Dental',
+  title: 'Dental Website Design India — Clinic Websites From ₹14,999 + 18% GST | Zera Dental',
   description:
-    'Zera Dental builds fast, SEO-first websites for dental clinics across India. Live in 7 days, WhatsApp booking built in, Google Business Profile setup included. Packages from ₹14,999. Free clinic website audit.',
+    'Zera Dental builds fast, SEO-first websites for dental clinics across India. Live in 7 days, WhatsApp booking built in, Google Business Profile setup included. Packages from ₹14,999 + 18% GST. Free clinic website audit.',
   alternates: { canonical: '/' },
 };
 
 const FAQS = [
-  { q: 'How much does a dental website cost in India?', a: 'A professional dental clinic website in India typically costs between ₹15,000 and ₹1,50,000 depending on page count, booking features and SEO depth. Zera Dental packages start at ₹14,999 for a 5-page Starter Clinic site, ₹29,999 for a 12-page Growth Practice site with local SEO, and ₹49,999 for a multi-location Authority Clinic build with online booking. Domain and first-year hosting are included in every package.' },
-  { q: 'How long does it take to build my clinic website?', a: 'Starter Clinic sites go live in 7 days, Growth Practice in about 12 days, and Authority Clinic in around 21 days, counted from the day you send us your content and photos. Rush delivery in 72 hours is available as an add-on for ₹6,999.' },
+  { q: 'How much does a dental website cost in India?', a: 'A professional dental clinic website in India typically costs between ₹15,000 and ₹1,50,000 depending on page count, booking features and SEO depth. Zera Dental packages start at ₹14,999 + 18% GST for a 5-page Starter Clinic site, ₹29,999 + 18% GST for a 12-page Growth Practice site with local SEO, and ₹49,999 + 18% GST for a multi-location Authority Clinic build with online booking. Domain and first-year hosting are included in every package.' },
+  { q: 'How long does it take to build my clinic website?', a: 'Starter Clinic sites go live in 7 days, Growth Practice in about 12 days, and Authority Clinic in around 21 days, counted from the day you send us your content and photos. Rush delivery in 72 hours is available as an add-on for ₹6,999 + 18% GST.' },
   { q: 'Will my website actually rank on Google?', a: 'Ranking depends on your city, your competition and how consistently you collect reviews — no honest agency can promise a number-one position. What we can promise is that every technical and on-page factor Google measures will be handled: page speed, mobile usability, schema markup, treatment-level pages, internal linking, Business Profile consistency and a review system. In lower-competition cities like Patna, Indore, Bhopal, Nagpur and Kolkata, clinics we build for typically enter the Map Pack within one to three months.' },
   { q: 'Do I need to provide content and photos?', a: 'No. We write all page copy for you as part of every package — you only need to approve it. Photos of your actual clinic and team help a lot, and we will give you a simple shot list you can follow on a phone. If you have nothing yet, we launch with clean illustration-led design and swap photos in later at no cost.' },
-  { q: 'What happens after the website goes live?', a: 'Every package includes free edits after launch — 30 days on Starter, 90 days on Growth, 6 months on Authority. After that, Zera Care at ₹1,999 per month covers hosting, domain renewal, unlimited small edits, security updates, a monthly SEO article, a Google Business Profile post and a monthly performance report on WhatsApp. It is optional and you can cancel anytime.' },
+  { q: 'What happens after the website goes live?', a: 'Every package includes free edits after launch — 30 days on Starter, 90 days on Growth, 6 months on Authority. After that, Zera Care at ₹1,999 + 18% GST per month covers hosting, domain renewal, unlimited small edits, security updates, a monthly SEO article, a Google Business Profile post and a monthly performance report on WhatsApp. It is optional and you can cancel anytime.' },
   { q: 'Do you work with clinics outside major cities?', a: 'Yes, and honestly tier-2 and tier-3 cities are where the biggest wins are. Competition online is far lower in cities like Patna, Bhopal, Indore, Nagpur, Coimbatore and Lucknow, so a well-built site can outrank the entire local market in a single quarter. We work entirely over WhatsApp and video call, so location is never a limitation.' },
   { q: 'Who owns the website and the domain?', a: 'You do, completely. The domain is registered in your name, and you receive full admin access to the site and every account we create for you — Google Business Profile, Search Console and Analytics included. There is no lock-in, and you can move the site elsewhere at any time.' },
   { q: 'Is there a monthly fee I am locked into?', a: 'No. The build fee is one time. Zera Care is optional and month to month with no contract. Most clinics take it because it bundles hosting, edits and content, but the site keeps working perfectly if you do not.' },
@@ -54,7 +56,7 @@ export default function Home() {
 
             <p className="lede mt-6 max-w-xl">
               Zera Dental builds fast, search-optimised websites for dental clinics across India — the kind that turn
-              &ldquo;dentist near me&rdquo; searches into WhatsApp bookings. Live in 7 days. From <strong className="font-semibold text-ink">₹14,999</strong>, one time.
+              &ldquo;dentist near me&rdquo; searches into WhatsApp bookings. Live in 7 days. From <strong className="font-semibold text-ink">₹14,999 + 18% GST</strong>, one time.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -218,7 +220,7 @@ export default function Home() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">Pricing</span>
           <h2 className="h2 mt-2">Fixed prices. No hourly billing, no surprise invoices.</h2>
-          <p className="lede mt-4">One-time build fee. Domain and first year of hosting included in every package.</p>
+          <p className="lede mt-4">One-time build fee plus 18% GST. Domain and first year of hosting included in every package.</p>
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -234,6 +236,7 @@ export default function Home() {
                 <span className="font-display text-[38px] leading-none tracking-[-.02em]">{p.priceLabel}</span>
                 {p.strike && <span className="pb-1 text-[15px] text-ink-300 line-through">{p.strike}</span>}
               </div>
+              <p className="mt-1.5 text-[13.5px] font-semibold text-ink-500">{GST_LABEL}</p>
               <p className="mt-1 text-[13px] font-medium text-mint-700">{p.timeline} · one-time</p>
               <p className="mt-3 text-[14px] leading-relaxed text-ink-500">{p.best}</p>
               <div className="mt-5 flex-1">
@@ -247,10 +250,12 @@ export default function Home() {
               <a href={WA.plan(p.name)} target="_blank" rel="noopener noreferrer" className={`mt-6 w-full ${p.popular ? 'btn-primary' : 'btn-dark'}`}>
                 <WhatsAppIcon className="h-4 w-4" /> Enquire on WhatsApp
               </a>
+              <PayButton link={planPayLink(p.slug, 'advance')} className="mt-3 w-full" />
             </div>
           ))}
         </div>
 
+        <PayNote className="mt-7" />
         <div className="mt-8 text-center">
           <Link href="/pricing" className="btn-ghost">See full comparison &amp; add-ons <Arrow className="h-4 w-4" /></Link>
         </div>

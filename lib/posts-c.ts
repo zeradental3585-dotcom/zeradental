@@ -49,7 +49,7 @@ export const POSTS_C: Post[] = [
         '**Verdict:** the right choice if you intend to compete on search, and the wrong choice if you just need an online business card.',
       ]},
       { h: 'The comparison that actually matters', p: [
-        'Over five years, a DIY builder at ₹1,000 a month costs ₹60,000 and produces a slow site you do not fully control. A ₹29,999 custom build plus roughly ₹4,000 a year in domain and hosting costs about ₹49,000 total and produces a fast site you own outright.',
+        'Over five years, a DIY builder at ₹1,000 a month costs ₹60,000 and produces a slow site you do not fully control. A ₹29,999 + 18% GST custom build plus roughly ₹4,000 a year in domain and hosting costs about ₹55,000 total and produces a fast site you own outright.',
         'The upfront number is what clinic owners compare. The five-year number is what they actually pay.',
         'And the number that dwarfs both: one additional implant patient a year, at ₹25,000 to ₹60,000 per case in most Indian cities, covers the entire difference several times over.',
       ]},

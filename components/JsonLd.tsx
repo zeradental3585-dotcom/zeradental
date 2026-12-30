@@ -98,6 +98,7 @@ export function serviceSchema(name: string, description: string, url: string, pr
             '@type': 'Offer',
             price: String(price),
             priceCurrency: 'INR',
+            priceSpecification: { '@type': 'PriceSpecification', price: String(price), priceCurrency: 'INR', valueAddedTaxIncluded: false },
             availability: 'https://schema.org/InStock',
             url: `${SITE.url}/pricing`,
           },

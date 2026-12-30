@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CITIES, getCity } from '@/lib/cities';
 import { PLANS } from '@/lib/pricing';
+import { GST_LABEL, planPayLink } from '@/lib/payments';
+import { PayButton, PayNote } from '@/components/PayButton';
 import { SITE, WA } from '@/lib/site';
 import { CheckList, CTABand, FAQ, Process, Proof } from '@/components/Sections';
 import { WhatsAppIcon, Arrow, Check } from '@/components/Icons';
@@ -17,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const c = getCity(city);
   if (!c) return {};
-  const title = `Dental Website Design & Local SEO in ${c.name} — From ₹14,999`;
-  const description = `Dental website design and local SEO for dentists in ${c.name}, ${c.state}. Mobile-first, Google Map Pack optimised, WhatsApp booking built in. Live in 7 days from ₹14,999. Free clinic audit.`;
+  const title = `Dental Website Design & Local SEO in ${c.name} — From ₹14,999 + 18% GST`;
+  const description = `Dental website design and local SEO for dentists in ${c.name}, ${c.state}. Mobile-first, Google Map Pack optimised, WhatsApp booking built in. Live in 7 days from ₹14,999 + 18% GST. Free clinic audit.`;
   return {
     title: { absolute: title },
     description,
@@ -34,7 +36,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const others = CITIES.filter((x) => x.slug !== c.slug).slice(0, 8);
 
   const faqs = [
-    { q: `How much does a dental website cost in ${c.name}?`, a: `Agencies in ${c.name} typically quote between ₹15,000 and ₹1,50,000 for a dental clinic website. Zera Dental publishes fixed prices: ₹14,999 for a 5-page Starter Clinic site, ₹29,999 for a 12-page Growth Practice site with full local SEO for ${c.name}, and ₹49,999 for an Authority Clinic build with online booking. Domain and first-year hosting are included in every package.` },
+    { q: `How much does a dental website cost in ${c.name}?`, a: `Agencies in ${c.name} typically quote between ₹15,000 and ₹1,50,000 for a dental clinic website. Zera Dental publishes fixed prices: ₹14,999 + 18% GST for a 5-page Starter Clinic site, ₹29,999 + 18% GST for a 12-page Growth Practice site with full local SEO for ${c.name}, and ₹49,999 + 18% GST for an Authority Clinic build with online booking. Domain and first-year hosting are included in every package.` },
     { q: `How competitive is dental SEO in ${c.name}?`, a: `${c.competitionNote} Practically, that means clinics here should expect ${['Delhi', 'Mumbai', 'Bangalore', 'Gurgaon', 'Hyderabad'].includes(c.name) ? 'four to eight months of consistent work to reach the Map Pack for a main treatment keyword' : 'one to three months to enter the Map Pack for a main treatment keyword, provided reviews are being collected'}.` },
     { q: `Do you work with clinics across all of ${c.name}?`, a: `Yes. We build for clinics throughout ${c.name} including ${c.areas.slice(0, 4).join(', ')} and ${c.areas[4]}. Area-level pages are included on the Growth and Authority packages, which matters because patients search by locality, not by city.` },
     { q: `Do you offer content in ${c.language.split(' + ')[c.language.split(' + ').length - 1]}?`, a: `Yes. We build bilingual sites for ${c.name} in ${c.language}. In markets where a large share of patients search in the local language, this alone is a meaningful ranking advantage because almost no competing clinic has done it.` },
@@ -59,7 +61,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           provider: { '@id': `${SITE.url}/#organization` },
           areaServed: { '@type': 'City', name: c.name, containedInPlace: { '@type': 'AdministrativeArea', name: c.state } },
           url: `${SITE.url}/dental-website-design/${c.slug}`,
-          offers: { '@type': 'Offer', price: '14999', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+          offers: { '@type': 'Offer', price: '14999', priceCurrency: 'INR', priceSpecification: { '@type': 'PriceSpecification', price: '14999', priceCurrency: 'INR', valueAddedTaxIncluded: false }, availability: 'https://schema.org/InStock' },
         },
       ]} />
 
@@ -82,7 +84,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               <p className="mt-4 text-[15.5px] leading-relaxed text-ink-500">
                 Zera Dental builds fast websites with built-in local SEO for dental clinics across {c.name}, {c.state} —
                 including {c.areas.slice(0, 3).join(', ')} and {c.areas[3]}. Live in 7 days, from{' '}
-                <strong className="font-semibold text-ink">₹14,999</strong>.
+                <strong className="font-semibold text-ink">₹14,999 + 18% GST</strong>.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -184,7 +186,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <span className="eyebrow">Pricing in {c.name}</span>
           <h2 className="h2 mt-2">Same fixed prices, anywhere in India</h2>
           <p className="lede mt-4">
-            We do not charge {c.name} clinics more because of the pin code. One-time build fee, domain and first-year
+            We do not charge {c.name} clinics more because of the pin code. One-time build fee plus 18% GST, domain and first-year
             hosting included.
           </p>
         </div>
@@ -193,14 +195,17 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             <div key={p.slug} className={`flex flex-col rounded-2xl border p-6 ${p.popular ? 'border-mint-500 shadow-lift ring-1 ring-mint-500' : 'border-ink/[.08] shadow-soft'}`}>
               <h3 className="text-[14px] font-bold uppercase tracking-wide text-ink-500">{p.name}</h3>
               <div className="mt-2.5 font-display text-[34px] leading-none tracking-[-.02em]">{p.priceLabel}</div>
+              <p className="mt-1.5 text-[13px] font-semibold text-ink-500">{GST_LABEL}</p>
               <p className="mt-1 text-[13px] font-semibold text-mint-700">{p.timeline}</p>
               <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink-500">{p.best}</p>
               <a href={WA.plan(`${p.name} (${c.name})`)} target="_blank" rel="noopener noreferrer" className={`mt-5 w-full ${p.popular ? 'btn-primary' : 'btn-dark'}`}>
                 <WhatsAppIcon className="h-4 w-4" /> Enquire
               </a>
+              <PayButton link={planPayLink(p.slug, 'advance')} className="mt-3 w-full" />
             </div>
           ))}
         </div>
+        <PayNote className="mt-7" />
         <div className="mt-7 text-center">
           <Link href="/pricing" className="btn-ghost">Full package comparison <Arrow className="h-4 w-4" /></Link>
         </div>

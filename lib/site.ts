@@ -17,7 +17,7 @@ export const SITE = {
   whatsappNumber: '919835102324',
   tagline: 'Dental websites that bring patients through the door.',
   description:
-    'Zera Dental builds fast, SEO-first websites for dental clinics in India. Google-ready in 7 days, WhatsApp booking built in, from ₹14,999. Free clinic website audit.',
+    'Zera Dental builds fast, SEO-first websites for dental clinics in India. Google-ready in 7 days, WhatsApp booking built in, from ₹14,999 + 18% GST. Free clinic website audit.',
   /**
    * The Udyam certificate records incorporation and commencement as 05/04/2026 and
    * registration as 06/04/2026. The site previously claimed "Operating since 2024",
