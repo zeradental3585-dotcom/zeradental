@@ -105,7 +105,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <div className="mt-12 rounded-2xl bg-ink p-7 sm:p-9">
               <h2 className="font-display text-2xl text-white">Want this done for your clinic?</h2>
               <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-white/70">
-                We build search-optimised websites for dental clinics across India, from ₹14,999. See a free preview of
+                We build search-optimised websites for dental clinics across India, from ₹14,999 + 18% GST. See a free preview of
                 your own clinic&apos;s website in about a minute, or start with the free audit.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
