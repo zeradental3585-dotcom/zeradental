@@ -1,9 +1,9 @@
 export const SEO_PAGE = {
   slug: 'dental-seo-services-india',
   h1: 'Dental SEO services for Indian clinics',
-  metaTitle: 'Dental SEO Services India — Rank Your Clinic From ₹8,999/mo',
+  metaTitle: 'Dental SEO Services India — Rank Your Clinic From ₹8,999/mo + 18% GST',
   metaDesc:
-    'SEO built only for dental clinics in India. Map Pack rankings, treatment-keyword content, review systems and honest monthly reporting. Retainers from ₹8,999/month, month to month, no lock-in.',
+    'SEO built only for dental clinics in India. Map Pack rankings, treatment-keyword content, review systems and honest monthly reporting. Retainers from ₹8,999/month + 18% GST, month to month, no lock-in.',
 } as const;
 
 export type SeoPlan = {
@@ -63,7 +63,7 @@ export const SEO_PLANS: SeoPlan[] = [
 ];
 
 export const SEO_FAQS = [
-  { q: 'How much does dental SEO cost in India?', a: 'Agencies in India typically charge between ₹8,000 and ₹50,000 a month for dental SEO, with most independent clinics landing in the ₹10,000–₹20,000 range. Our retainers start at ₹8,999 a month for a single-location clinic and go to ₹29,999 for multi-location practices. Everything is month to month — there is no lock-in and no setup fee.' },
+  { q: 'How much does dental SEO cost in India?', a: 'Agencies in India typically charge between ₹8,000 and ₹50,000 a month for dental SEO, with most independent clinics landing in the ₹10,000–₹20,000 range. Our retainers start at ₹8,999 + 18% GST a month for a single-location clinic and go to ₹29,999 + 18% GST for multi-location practices. Everything is month to month — there is no lock-in and no setup fee.' },
   { q: 'How long before dental SEO produces patients?', a: 'Google Business Profile work often shows up first, within two to four weeks, because profile signals update quickly. Organic rankings for treatment keywords typically build over three to six months — faster in cities like Patna, Indore and Coimbatore where competition is thin, slower in Delhi, Mumbai and Bangalore. Anyone promising page-one rankings in 30 days is describing ads, not SEO.' },
   { q: 'Do I need a new website first?', a: 'Often not. If your existing site loads reasonably and has a sensible structure, we can add treatment pages and run SEO on top of it. We will tell you honestly after the free audit — we would rather do ₹9,000 of the right work than sell you a ₹30,000 rebuild you did not need.' },
   { q: 'What makes you different from other dental SEO agencies?', a: 'We publish our own measurement data. We audited 21 Indian dental clinic websites and released the full dataset, including the finding that 52% had no WhatsApp link. Most agencies assert that your site is broken; we can show you the benchmark and where you sit against it.' },

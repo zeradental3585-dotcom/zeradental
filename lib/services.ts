@@ -16,11 +16,11 @@ export const SERVICES: Service[] = [
     slug: 'dental-website-design',
     title: 'Dental Website Design',
     h1: 'Dental website design built for Indian clinics',
-    metaTitle: 'Dental Website Design India — Custom Clinic Websites From ₹14,999',
-    metaDesc: 'Custom dental website design for Indian clinics. Mobile-first, sub-2-second load, WhatsApp booking, treatment pages and SEO built in. Live in 7 days from ₹14,999.',
+    metaTitle: 'Dental Website Design India — Custom Clinic Websites From ₹14,999 + 18% GST',
+    metaDesc: 'Custom dental website design for Indian clinics. Mobile-first, sub-2-second load, WhatsApp booking, treatment pages and SEO built in. Live in 7 days from ₹14,999 + 18% GST.',
     intro:
       'Not a template with your logo dropped on top. Every Zera Dental site is designed around the specific way patients in your city search, compare and book — then hand-coded so it loads before they lose patience.',
-    price: 'From ₹14,999 one-time',
+    price: 'From ₹14,999 + 18% GST one-time',
     bullets: [
       'Custom design — no recycled themes, no page builders',
       'Sub-2-second load on a 4G phone connection',
@@ -56,7 +56,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: 'Can I see the design before I pay in full?', a: 'Yes. You pay 50% to start, we design and send you a live preview link you can open on your phone, and the remaining 50% is only due when you approve and we hand over the finished site. If you dislike the initial direction before development begins, we refund the advance in full.' },
+      { q: 'Can I see the design before I pay in full?', a: 'Yes. You pay 50% to start, we design and send you a live preview link you can open on your phone, and the remaining 50% is only due when you approve and we hand over the finished site. If you cancel before work starts, the advance is refunded in full. After work starts but before you approve the design, we refund the advance minus the work done and any third-party costs already paid.' },
       { q: 'Do I have to write the content?', a: 'No. Copywriting for every page is included in all packages. We interview you for about 30 minutes on WhatsApp or a call, then write it. You review and mark changes.' },
       { q: 'Will it work on all phones?', a: 'Yes. Every site is built mobile-first and tested across Android and iOS at multiple screen sizes, because more than 80% of dental searches in India happen on a phone.' },
       { q: 'Can I update the site myself later?', a: 'On the Growth and Authority packages you get a simple content editor for publishing blog posts and updating text and photos, with no coding. On Starter, edits are free for 30 days and then covered by Zera Care, or quoted individually.' },
@@ -67,10 +67,10 @@ export const SERVICES: Service[] = [
     title: 'Local SEO for Dentists',
     h1: 'Local SEO that puts your clinic in the Google Map Pack',
     metaTitle: 'Google Map Pack for Dentists — Local SEO That Wins the 3 Slots',
-    metaDesc: 'How a dental clinic takes one of the three Google Map Pack slots and keeps it: Business Profile optimisation, citations, NAP consistency and review systems. Included from ₹29,999.',
+    metaDesc: 'How a dental clinic takes one of the three Google Map Pack slots and keeps it: Business Profile optimisation, citations, NAP consistency and review systems. Included from ₹29,999 + 18% GST.',
     intro:
       'Three slots. That is what the Google Maps pack gives your entire locality. Local SEO is the discipline of taking one of them and keeping it.',
-    price: 'Included from ₹29,999 · retainer from ₹8,999/mo',
+    price: 'Included from ₹29,999 + 18% GST · retainer from ₹8,999/mo + 18% GST',
     bullets: [
       'Google Business Profile optimisation and category strategy',
       '20+ Indian directory citations with consistent NAP data',
@@ -165,10 +165,10 @@ export const SERVICES: Service[] = [
     title: 'Online Appointment Booking',
     h1: 'Online appointment booking that fills your chairs overnight',
     metaTitle: 'Online Appointment Booking for Dental Clinics India | Zera Dental',
-    metaDesc: 'Add real online booking to your dental clinic website — calendar slots, WhatsApp confirmations, automated reminders and no-show reduction. Available from ₹49,999 or as an add-on.',
+    metaDesc: 'Add real online booking to your dental clinic website — calendar slots, WhatsApp confirmations, automated reminders and no-show reduction. Available from ₹49,999 + 18% GST or as an add-on.',
     intro:
       'A large share of dental enquiries happen after 8pm, when your clinic phone rings into an empty room. Booking is the difference between capturing that patient and donating them to a competitor.',
-    price: 'Included in Authority ₹49,999 · WhatsApp booking in all packages',
+    price: 'Included in Authority ₹49,999 + 18% GST · WhatsApp booking in all packages',
     bullets: [
       'Real calendar slots synced to your clinic schedule',
       'Instant WhatsApp and SMS confirmation to the patient',
@@ -212,10 +212,10 @@ export const SERVICES: Service[] = [
     title: 'Clinic Website Redesign',
     h1: 'Dental clinic website redesign, without losing your rankings',
     metaTitle: 'Dental Website Redesign India — Rebuild Without Losing Rankings',
-    metaDesc: 'Redesign your existing dental clinic website with full SEO migration: redirects, speed rebuild, treatment pages and Google Business Profile clean-up. From ₹14,999.',
+    metaDesc: 'Redesign your existing dental clinic website with full SEO migration: redirects, speed rebuild, treatment pages and Google Business Profile clean-up. From ₹14,999 + 18% GST.',
     intro:
       'Redesigns go wrong in one specific way: the site looks better and the traffic collapses. That happens when nobody plans the migration. We plan the migration first and design second.',
-    price: 'From ₹14,999 · free audit before you commit',
+    price: 'From ₹14,999 + 18% GST · free audit before you commit',
     bullets: [
       'Full crawl and inventory of your existing pages',
       '301 redirect map so no ranking equity is lost',
