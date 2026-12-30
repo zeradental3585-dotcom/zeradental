@@ -11,7 +11,7 @@ import { SITE } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Dental Website Design India — Clinic Websites From ₹14,999 | Zera Dental',
+    default: 'Dental Website Design India — Clinic Websites From ₹14,999 + 18% GST | Zera Dental',
     template: '%s | Zera Dental',
   },
   description: SITE.description,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: SITE.url,
     siteName: SITE.name,
-    title: 'Dental Website Design India — Clinic Websites From ₹14,999',
+    title: 'Dental Website Design India — Clinic Websites From ₹14,999 + 18% GST',
     description: SITE.description,
   },
   // No title/description here on purpose — Next then falls back to each page's
