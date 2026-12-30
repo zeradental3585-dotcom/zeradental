@@ -36,7 +36,7 @@ export default function Services() {
             <h2 className="h3 mt-1.5">Dental SEO services</h2>
             <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-ink-500">
               Ongoing Map Pack rankings, treatment-keyword content and review systems — for clinics that want patients
-              every month, not just a website. From ₹8,999/month, no lock-in.
+              every month, not just a website. From ₹8,999/month + 18% GST, no lock-in.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14.5px] font-semibold text-white">
