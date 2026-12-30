@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SERVICES, getService } from '@/lib/services';
 import { PLANS } from '@/lib/pricing';
+import { GST_LABEL, planPayLink } from '@/lib/payments';
+import { PayButton, PayNote } from '@/components/PayButton';
 import { WA, SITE } from '@/lib/site';
 import { CheckList, CTABand, FAQ } from '@/components/Sections';
 import { WhatsAppIcon, Arrow } from '@/components/Icons';
@@ -96,10 +98,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <div key={p.slug} className="rounded-2xl bg-white p-5 shadow-soft">
                 <div className="text-[13px] font-bold uppercase tracking-wide text-ink-300">{p.name}</div>
                 <div className="mt-1.5 font-display text-2xl">{p.priceLabel}</div>
+                <p className="text-[12.5px] font-semibold text-ink-500">{GST_LABEL}</p>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-ink-500">{p.timeline}</p>
+                <PayButton link={planPayLink(p.slug, 'advance')} className="mt-4 w-full" />
               </div>
             ))}
           </div>
+          <PayNote className="mt-5 sm:text-left" />
           <Link href="/pricing" className="btn-dark mt-6">Compare packages <Arrow className="h-4 w-4" /></Link>
         </div>
       </section>

@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
       <OgCard
         eyebrow="For dental clinics in India"
         title={s ? s.h1 : 'Dental website design in India'}
-        footnote={s ? s.price : undefined}
+        footnote={s ? (s.price.length > 60 ? s.price.split(' · ')[0] : s.price) : undefined}
       />
     ),
     { ...size, fonts: ogFonts }
