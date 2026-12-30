@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const FAQS = [
-  { q: 'Is the website preview really free?', a: 'Yes. There is no payment and no card. You see a real, working website for your clinic. You pay only if you decide to put it live on your own domain, from ₹14,999 one time with the domain and first-year hosting included.' },
+  { q: 'Is the website preview really free?', a: 'Yes. There is no payment and no card. You see a real, working website for your clinic. You pay only if you decide to put it live on your own domain, from ₹14,999 + 18% GST one time with the domain and first-year hosting included.' },
   { q: 'What does the preview include?', a: 'A mobile-first website with your clinic name, city, doctor, treatments, a WhatsApp and call button on every page, a Google Maps section and an enquiry form. The headline and clinic introduction are written for your clinic. Photos, timings and prices are added when we put it live.' },
   { q: 'Who can see my preview?', a: 'Only people you share the link with. Previews are not listed on Google. When you go live, the site moves to your own domain, such as yourclinicname.in.' },
   { q: 'Can I change the design and the text?', a: 'Yes, all of it. Tell us on WhatsApp what you would like changed: colours, wording, treatments, photos, prices. Changes before launch are free, and every package includes free edits after launch too.' },
@@ -33,7 +33,7 @@ const STEPS = [
   { t: 'Tell us your clinic', d: 'Clinic name, city, doctor and WhatsApp number. Your Google Maps link helps but is optional.' },
   { t: 'We build your preview', d: 'Pages, treatments, WhatsApp booking, Google Maps and a clinic introduction written for you, in about a minute.' },
   { t: 'Open it on your phone', d: 'Look at it the way your patients will. Ask for any change on WhatsApp.' },
-  { t: 'Go live when you are ready', d: 'Your own domain, your photos and timings, Google Business Profile setup. From ₹14,999, one time.' },
+  { t: 'Go live when you are ready', d: 'Your own domain, your photos and timings, Google Business Profile setup. From ₹14,999 + 18% GST, one time.' },
 ];
 
 export default function PreviewPage() {
